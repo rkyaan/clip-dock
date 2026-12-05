@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'"
+    />
+    <title>Clip Dock</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>yt-dlp</h1>
+        <p class="app__subtitle">Paste a link, pick a quality, done.</p>
+      </header>
+
+      <label class="field">
+        <span class="field__label">Video URL</span>
+        <input
+          id="url"
+          class="input"
+          type="text"
+          placeholder="https://www.youtube.com/watch?v=..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </label>
+
+      <div class="field">
+        <span class="field__label">Save to</span>
+        <div class="row">
+          <input id="folder" class="input input--mono" type="text" readonly />
+          <button id="browse" class="btn btn--ghost" type="button">Browse</button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Quality</span>
+        <select id="quality" class="input select">
+          <option value="best">Best (mp4)</option>
+          <option value="1080">1080p max</option>
+          <option value="720">720p max</option>
+          <option value="audio">Audio only (mp3)</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button id="download" class="btn btn--primary" type="button">Download</button>
+        <button id="cancel" class="btn btn--ghost" type="button" hidden>Cancel</button>
+      </div>
+
+      <section id="progressSection" class="progress" hidden>
+        <div class="bar"><div id="barFill" class="bar__fill"></div></div>
+        <p id="status" class="status">Starting&hellip;</p>
+      </section>
+
+      <section id="logSection" class="log" hidden>
+        <pre id="log"></pre>
+      </section>
+
+      <footer class="app__footer">
+        <button id="toggleLog" class="link" type="button">Show log</button>
+        <button id="openFolder" class="link" type="button">Open folder</button>
+      </footer>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>

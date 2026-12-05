@@ -1,0 +1,41 @@
+{
+  "name": "clip-dock",
+  "version": "1.0.0",
+  "description": "A simple desktop front-end for yt-dlp",
+  "main": "main.js",
+  "author": "Rakyan Pangrukti",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rkyaan/clip-dock.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.rkyaan.clipdock",
+    "productName": "Clip Dock",
+    "files": [
+      "main.js",
+      "preload.js",
+      "downloader.js",
+      "renderer/**/*",
+      "build/icon.png",
+      "LICENSE"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "clip-dock.exe"
+    }
+  }
+}
